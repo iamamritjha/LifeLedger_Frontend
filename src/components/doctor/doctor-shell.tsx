@@ -196,12 +196,30 @@ export function DoctorShell({ children }: { children: ReactNode }) {
           <div id="main-content" className="flex-1 bg-aurora-soft px-4 pb-10 lg:px-6">
             {children}
           </div>
-          <footer className="border-t border-border px-4 py-6 lg:px-6">
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
-              End-to-end encrypted · Stored in India · You choose who sees each record, and for how
-              long.
-            </p>
+          <footer className="border-t border-border px-4 py-5 lg:px-6">
+            <div className="flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <ShieldCheck className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <span>Private by default · You choose who sees each record, and for how long.</span>
+              </p>
+              <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <Link href="/security" className="transition-colors hover:text-foreground">
+                  Security
+                </Link>
+                <Link href="/privacy" className="transition-colors hover:text-foreground">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="transition-colors hover:text-foreground">
+                  Terms
+                </Link>
+                <Link href="/disclaimer" className="transition-colors hover:text-foreground">
+                  Disclaimer
+                </Link>
+                <Link href="/support" className="transition-colors hover:text-foreground">
+                  Support
+                </Link>
+              </nav>
+            </div>
           </footer>
         </SidebarInset>
       </div>

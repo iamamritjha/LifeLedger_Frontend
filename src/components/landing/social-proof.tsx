@@ -82,7 +82,7 @@ export function Testimonials() {
 
 export function Faq() {
   return (
-    <section className="bg-surface py-20 lg:py-28">
+    <section id="faq" className="bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-3xl px-5">
         <SectionHeading
           eyebrow="FAQ"

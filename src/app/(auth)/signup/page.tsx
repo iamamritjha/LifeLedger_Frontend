@@ -67,8 +67,23 @@ function Consent({
         className="mt-0.5"
       />
       <Label htmlFor={id} className="text-xs leading-relaxed font-normal text-muted-foreground cursor-pointer">
-        I agree to the Terms of Use and Privacy Policy, and consent to LifeLedger storing my health
-        records securely.
+        I agree to the{" "}
+        <Link
+          href="/terms"
+          onClick={(e) => e.stopPropagation()}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          onClick={(e) => e.stopPropagation()}
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Privacy Policy
+        </Link>
+        , and consent to LifeLedger storing my health records securely.
       </Label>
     </div>
   );

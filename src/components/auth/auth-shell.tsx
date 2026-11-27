@@ -52,8 +52,15 @@ export function AuthShell({
           </div>
 
           <p className="text-xs leading-relaxed text-muted-foreground">
-            By continuing you agree to LifeLedger&apos;s Terms and Privacy Policy. Your health records
-            are never sold or shared without your consent.
+            By continuing you agree to LifeLedger&apos;s{" "}
+            <Link href="/terms" className="font-medium text-primary underline-offset-4 hover:underline">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="font-medium text-primary underline-offset-4 hover:underline">
+              Privacy Policy
+            </Link>
+            . Your health records are never sold or shared without your consent.
           </p>
         </div>
 

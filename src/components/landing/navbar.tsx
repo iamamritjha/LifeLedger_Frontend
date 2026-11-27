@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 
 const links = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "AI Health Vault", href: "#ai-preview" },
+  { label: "Features", href: "/#features" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "AI Health Vault", href: "/#ai-preview" },
   { label: "Hospitals", href: "/hospitals" },
+  { label: "Our Team", href: "/team" },
 ];
 
 export function Navbar() {
@@ -50,25 +51,15 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
-          {links.map((link) =>
-            link.href === "/hospitals" ? (
-              <Link
-                key={link.label}
-                href="/hospitals"
-                className="transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                className="transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ),
-          )}
+          {links.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -104,27 +95,16 @@ export function Navbar() {
       {open ? (
         <div className="border-t border-border bg-card px-5 pb-4 lg:hidden">
           <nav className="flex flex-col py-2 text-sm font-medium">
-            {links.map((link) =>
-              link.href === "/hospitals" ? (
-                <Link
-                  key={link.label}
-                  href="/hospitals"
-                  onClick={() => setOpen(false)}
-                  className="rounded-md px-2 py-3 text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-md px-2 py-3 text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
+            {links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-3 text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
             {isAuthenticated ? (
               <Link
                 href={dashboardUrl}
